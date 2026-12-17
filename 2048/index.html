@@ -2,122 +2,116 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>2048 游戏</title>
-<style>
-body {
-    font-family: 'Arial', sans-serif;
-    background: #faf8ef;
-    margin: 0;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    padding-top: max(16px, env(safe-area-inset-top));
-    padding-bottom: max(16px, env(safe-area-inset-bottom));
-    padding-left: max(20px, calc(env(safe-area-inset-left) + 20px));
-    padding-right: max(20px, calc(env(safe-area-inset-right) + 20px));
-    touch-action: none;
-    overscroll-behavior: none;
-}
-.app {
-    width: min(100%, 460px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-}
-#game-container {
-    background: #bbada0;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    padding: 3.5%;
-    border-radius: 10px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 3.5%;
-}
-.cell {
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    background: #cdc1b4;
-    border-radius: 5px;
-    font-size: clamp(20px, 7vw, 32px);
-    font-weight: bold;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #776e65;
-    user-select: none;
-}
-.cell-2 {background:#eee4da;color:#776e65;}
-.cell-4 {background:#ede0c8;color:#776e65;}
-.cell-8 {background:#f2b179;color:#f9f6f2;}
-.cell-16 {background:#f59563;color:#f9f6f2;}
-.cell-32 {background:#f67c5f;color:#f9f6f2;}
-.cell-64 {background:#f65e3b;color:#f9f6f2;}
-.cell-128 {background:#edcf72;color:#f9f6f2;}
-.cell-256 {background:#edcc61;color:#f9f6f2;}
-.cell-512 {background:#edc850;color:#f9f6f2;}
-.cell-1024 {background:#edc53f;color:#f9f6f2;}
-.cell-2048 {background:#edc22e;color:#f9f6f2;}
-.score-board {
-    position: static;
-    width: 100%;
-    display:flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 6px;
-    font-size:18px;
-    font-weight:bold;
-}
-.version {
-    font-size:12px;
-    font-weight:normal;
-    color:#776e65;
-    align-self:flex-end;
-}
-.clock {
-    font-size:12px;
-    font-weight:normal;
-    color:#776e65;
-    align-self:flex-end;
-}
-button {
-    width: 100%;
-    padding:10px 20px;
-    font-size:16px;
-    border:none;
-    border-radius:8px;
-    background:#8f7a66;
-    color:#f9f6f2;
-    cursor:pointer;
-}
-@media (max-width: 420px) {
-    .score-board {
-        font-size: 16px;
-    }
-    .version {
-        font-size: 11px;
-    }
-    button {
-        font-size: 15px;
-    }
-}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>2048 · 霓虹版</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="app">
-    <div class="score-board">
-        <div>分数: <span id="score">0</span></div>
-        <div class="clock" id="clock">--:--:--</div>
-        <div class="version">v1.1.0</div>
+<div id="app">
+  <header id="top">
+    <a id="homeLink" href="../index.html">← 游戏站</a>
+    <h1>🎯 2048</h1>
+    <div class="topBtns">
+      <button id="undoBtn" class="tbtn" title="悔棋 (Z)">悔棋 ×3</button>
+      <button id="restartBtn" class="tbtn" title="重开 (R)">重开</button>
+      <button id="muteBtn" class="tbtn" aria-pressed="false" title="静音 (M)">🔊</button>
+      <button id="verBtn" class="tbtn" title="版本记录">v2.0.0<span id="newBadge" class="newBadge hidden">NEW</span></button>
     </div>
-    <div id="game-container"></div>
-    <button id="restartBtn">重新开始</button>
+  </header>
+  <main id="main">
+    <div id="stage">
+      <div id="boardWrap">
+        <div id="board">
+          <div id="bg"></div>
+          <div id="tiles"></div>
+          <div id="floats"></div>
+        </div>
+      </div>
+      <div id="chipRow">
+        <span class="chip">得分 <b id="chipScore">0</b></span>
+        <span class="chip">最佳 <b id="chipBest">0</b></span>
+        <span class="chip">步数 <b id="chipMoves">0</b></span>
+      </div>
+      <div id="dpad">
+        <button class="dbtn" id="dUp" data-dir="up" aria-label="上">▲</button>
+        <button class="dbtn" id="dLeft" data-dir="left" aria-label="左">◀</button>
+        <button class="dbtn" id="dDown" data-dir="down" aria-label="下">▼</button>
+        <button class="dbtn" id="dRight" data-dir="right" aria-label="右">▶</button>
+      </div>
+    </div>
+    <aside id="side">
+      <div class="card">
+        <div class="statRow"><span>得分</span><b id="scoreEl" class="cyan">0</b></div>
+        <div class="statRow"><span>最佳</span><b id="bestEl" class="amber">0</b></div>
+        <div class="statRow"><span>步数</span><b id="movesEl">0</b></div>
+        <div class="statRow"><span>悔棋</span><b id="undoEl">3</b></div>
+        <div class="statRow"><span>难度</span><b id="diffEl" class="magenta">标准</b></div>
+      </div>
+      <div class="card help">
+        <h3>操作</h3>
+        <p>方向键 / WASD 滑动合并</p>
+        <p>Z 悔棋 · R 重开 · M 静音</p>
+        <p>触屏：滑动棋盘或点方向键</p>
+        <p>同值相撞合并翻倍，凑出 2048 通关后可继续挑战；无处可动即结束。</p>
+      </div>
+    </aside>
+  </main>
 </div>
 
-<script src="game.js"></script>
+<div id="menuOv" class="ov">
+  <div class="panel menuPanel">
+    <h2>🎯 2048</h2>
+    <p class="sub">霓虹重构版 · 选择难度开始</p>
+    <div id="diffCards">
+      <button class="diffCard" data-diff="casual"><b>休闲</b><span>4 块罕见 · 悔棋 5 次</span><i>最佳 <em data-best="casual">0</em></i></button>
+      <button class="diffCard sel" data-diff="normal"><b>标准</b><span>经典概率 · 悔棋 3 次</span><i>最佳 <em data-best="normal">0</em></i></button>
+      <button class="diffCard" data-diff="master"><b>大师</b><span>4 块频发 · 悔棋 1 次</span><i>最佳 <em data-best="master">0</em></i></button>
+    </div>
+    <button id="startBtn" class="bigBtn">开始游戏</button>
+    <button id="menuVerBtn" class="linkBtn">版本记录<span id="menuNewBadge" class="newBadge hidden">NEW</span></button>
+  </div>
+</div>
+
+<div id="winOv" class="ov hidden">
+  <div class="panel smallPanel">
+    <h2>🎉 2048 达成！</h2>
+    <p class="sub">可以继续冲击 4096，或见好就收</p>
+    <div class="overStats three">
+      <div><span>得分</span><b id="winScore">0</b></div>
+      <div><span>步数</span><b id="winMoves">0</b></div>
+      <div><span>最佳</span><b id="winBest">0</b></div>
+    </div>
+    <button id="continueBtn" class="bigBtn">继续挑战</button>
+    <button id="winNewBtn" class="linkBtn">新开一局</button>
+  </div>
+</div>
+
+<div id="overOv" class="ov hidden">
+  <div class="panel smallPanel">
+    <h2>游戏结束</h2>
+    <p class="sub">棋盘已无处可动</p>
+    <div id="recordBadge" class="recordBadge hidden">★ 新纪录</div>
+    <div class="overStats">
+      <div><span>得分</span><b id="overScore">0</b></div>
+      <div><span>最佳</span><b id="overBest">0</b></div>
+      <div><span>步数</span><b id="overMoves">0</b></div>
+      <div><span>最大块</span><b id="overMax">0</b></div>
+    </div>
+    <button id="againBtn" class="bigBtn">再来一局</button>
+    <button id="overMenuBtn" class="linkBtn">返回菜单</button>
+  </div>
+</div>
+
+<div id="verOv" class="ov hidden">
+  <div class="panel verPanel">
+    <h2>版本记录</h2>
+    <div id="verCards"></div>
+    <button id="verCloseBtn" class="bigBtn">关闭</button>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/ui.js"></script>
 </body>
 </html>

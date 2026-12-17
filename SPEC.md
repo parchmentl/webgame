@@ -3,11 +3,11 @@
 | 项 | 值 |
 |---|---|
 | 文档性质 | 描述性规格：忠实记录当前代码的实际行为，作为后续迭代的需求基线 |
-| 基线提交 | `1b4c70c`（main）＋工作区未提交的 snake 重构（门户 v1.9.0）；本文件 SPEC.md 为未跟踪新增 |
-| 编写日期 | 2026-11-16（基线 `b41b63e`）／最近更新 2026-12-16 |
+| 基线提交 | `482fab1`（main，snake 重构）＋工作区未提交的 2048 重构（门户 v1.10.0）；本文件 SPEC.md 为未跟踪新增 |
+| 编写日期 | 2026-11-16（基线 `b41b63e`）／最近更新 2026-12-17 |
 | 远程仓库 | `git@github.com:parchmentl/webgame.git`（remote 名 `webpub`） |
 | 覆盖范围 | 门户 + 12 个子应用（10 个已上架，2 个已屏蔽：sokoban、gomoku_pvp） |
-| 证据约定 | 所有行为结论均附 `文件:行号`；snake 与门户行号以当前工作区（snake 重构未提交）为准，其余模块以基线提交 `1b4c70c` 为准；自 `b41b63e` 未改动的模块（2048/sokoban/gomoku_pvp/README）行号与旧基线一致 |
+| 证据约定 | 所有行为结论均附 `文件:行号`；2048 与门户行号以当前工作区（2048 重构未提交）为准，snake 以 `482fab1` 为准，其余模块以基线提交 `1b4c70c` 为准；自 `b41b63e` 未改动的模块（sokoban/gomoku_pvp/README）行号与旧基线一致 |
 | 变更归档 | 历次调整的提交映射、版本迁移动因与验收证据见 §9 |
 
 ---
@@ -19,7 +19,7 @@
 **产品特征**
 
 - 每个游戏是独立目录、独立页面，互不共享代码与资源。
-- 2026-11-16 至 12-16 的迭代（§9）将重构系游戏统一到一套"霓虹深色"视觉语言：aurora 渐变背景 + 扫描线、主题滚动条、卡片侧栏、版本面板（CHANGELOG + NEW 徽标 + 已读持久化）、WebAudio 合成音效 + 顶部单一静音键、页内结算层取代 alert。
+- 2026-11-16 至 12-17 的迭代（§9）将重构系游戏统一到一套"霓虹深色"视觉语言：aurora 渐变背景 + 扫描线、主题滚动条、卡片侧栏、版本面板（CHANGELOG + NEW 徽标 + 已读持久化）、WebAudio 合成音效 + 顶部单一静音键、页内结算层取代 alert。
 - 棋类（五子棋、象棋）完成"双人 / 人机合一"重构：同页双模式 + 五档 AI（菜鸟/入门/进阶/高手/大师）+ 执子选择 + 悔棋/提示 + 战绩持久化。
 - 进度持久化扩展为：各游戏最高分（分难度）、棋类战绩、静音态、难度偏好（部分）、版本已读（见 §6 持久化表）。
 - 桌面（键盘/鼠标）与移动端（触摸/屏上按键）双输入支持；fighter 为纯键盘双人例外（粗指针设备显示提示，index.html:104）。
@@ -29,7 +29,7 @@
 
 ```
 public/
-├── index.html          门户（v1.9.0）
+├── index.html          门户（v1.10.0）
 ├── README.md           （自 b41b63e 未改动）
 ├── SPEC.md             本文件（未跟踪）
 ├── snake/              贪吃蛇    index.html + style.css + js/{engine,sfx,ui}.js
@@ -37,7 +37,8 @@ public/
 ├── tetris/             俄罗斯方块 index.html + style.css + js/{core,audio,game}.js
 │   └── game.js         旧版死文件（不被引用，内含 v1.1.0）
 ├── whackmole/          打地鼠    index.html + style.css + js/{game,sfx}.js
-├── 2048/               2048      index.html + game.js（未改动）
+├── 2048/               2048      index.html + style.css + js/{engine,sfx,ui}.js
+│   └── game.js         旧版死文件（不被引用，内含 v1.1.0）
 ├── gomoku/             五子棋(双人/AI) index.html + style.css + js/{engine,sfx,ui}.js
 │   └── game.js         旧 AI 版死文件（不被引用）
 ├── gomoku_pvp/         五子棋双人 单文件（已屏蔽，功能并入 gomoku，目录保留）
@@ -58,13 +59,13 @@ public/
 - 象棋根 index.html 已改为静态模块化入口（xiangqi/index.html:148-151 顺序引用 engine→ai→sfx→ui），旧 Vite 开发入口不再被门户指向；`npm run dev` 仅对 legacy 工程有意义。
 - 仓库无 `.gitignore`、无根级 package.json、无入库测试、无 CI；测试以会话内临时脚本执行后清理（§9 验收证据）。
 
-## 3. 门户首页（index.html，v1.9.0）
+## 3. 门户首页（index.html，v1.10.0）
 
 - 单文件深色卡片页：径向渐变背景（#1f2430→#05070b）+ 毛玻璃容器，标题 "MU 的小游戏"，副标题 "一些摸鱼小游戏，随时点开玩一局。"（index.html:14,80-81）。
 - 入口为纵向按钮列表（宽 240px，emoji 图标 + 中文名），hover 上浮 + 阴影（index.html:44-65）。
 - **已上架 10 项**（index.html:84-94）：贪吃蛇、俄罗斯方块、打地鼠、飞机大战、暮色飞鸟、霓虹拳影(双人)、2048、五子棋(双人/AI)、万年历、中国象棋(双人/AI)。
 - **已屏蔽 2 项**（HTML 注释）：五子棋(双人) `./gomoku_pvp/`（index.html:92，注明"已并入 ./gomoku/"）、推箱子 `./sokoban/`（index.html:95）。
-- 页脚版本号 v1.9.0（index.html:98）。
+- 页脚版本号 v1.10.0（index.html:98）。
 - 无导航栏、无搜索/分类、无游玩统计、无脚本；纯静态链接页。
 
 ## 4. 游戏功能规格
@@ -135,22 +136,28 @@ public/
 **音效**：纯 WebAudio tone+hiss（sfx.js:25-50）。**版本面板**：CHANGELOG 2 条（js/game.js:4-18；index.html:103-112）。
 **已知限制**：锤子 setTimeout 110ms 未清理（影响极小，js/game.js:294）。调试出口 `window.MoleGame`/`window.Sfx`（js/game.js:354-358；sfx.js:52）。
 
-### 4.4 2048（2048，v1.1.0，自 b41b63e 未改动）
+### 4.4 2048（2048，v2.0.0 · 重构·霓虹三档）
 
-**文件**：2048/index.html（123 行经典米色）+ 2048/game.js（223 行）。
+**文件**：index.html 117 行 + style.css 203 行 + js/engine.js 110 行（纯规则）+ js/sfx.js 61 行 + js/ui.js 316 行；引用顺序 engine→sfx→ui（index.html:113-115）。旧 game.js（223 行 v1.1.0）为死文件。
 
 | 项 | 规格 | 证据 |
 |---|---|---|
-| 棋盘 | 4×4 DOM grid | index.html:30-39，game.js:47-62 |
-| 生成 | 每步 2（90%）/4（10%），开局 2 枚 | game.js:81-91,59-60 |
-| 移动 | 四方向压缩+合并，每枚每步至多一次 | game.js:94-148 |
-| 计分 | 累加合并值；无最高分持久化 | game.js:102 |
-| 结束 | 无空格且无相邻等值 → alert 显示得分 | game.js:146,151-160 |
-| 胜利 | 无 2048 达成判定 | game.js 全文无 win 分支 |
-| 配色 | 经典色阶；4096+ 回落灰底 | index.html:53-63 |
+| 棋盘 | 4×4 DOM，正方形盘 min(100%,62vh,480px)（≤999px 改 52vh） | engine.js:2；style.css:55-60,198 |
+| 难度 | 休闲 4 块率 5%/悔棋 5/×1；标准 10%/3/×1.5；大师 20%/1/×2 | engine.js:3-7 |
+| 生成 | 每移动生成 1 块（2/4 概率随难度），开局 2 块 | engine.js:17-28,36,94 |
+| 移动 | 四方向压缩+合并，每块每步至多合并一次（merged Set 防连锁）；不动不生成 | engine.js:52-90 |
+| 计分 | round(合并值和×倍率)；最高分按难度持久化 + 新纪录徽标 | engine.js:92-93；ui.js:120-126 |
+| 通关 | 合并出 2048 → won + 通关层（继续挑战/新开一局），通关后仍可继续 | engine.js:82；ui.js:106-113,176-180 |
+| 结束 | 无空格且无相邻等值 → over，450ms 后页内结算（得分/最佳/步数/最大块 + 新纪录） | engine.js:40-50,95；ui.js:114-136 |
+| 悔棋 | 限次（Z/按钮）快照回退，次数按当前值递减；重开恢复次数 | ui.js:143-144,150-159,165 |
+| 配色 | 霓虹阶 v2…v2048 + 4096+ 独立炽彩 vsuper；d3/d4/d5 字号档 | style.css:76-78,83-94 |
 
-**操作**：方向键（game.js:170-176）；滑动 ≥20px（game.js:178-203）；重开按钮（game.js:206-209）。无撤销。
-**附加**：顶栏时钟 HH:MM 每 30s 刷新（game.js:162-167,215）；WebAudio 三角波合并音（game.js:26-44），首次交互惰性创建（game.js:14-24）；safe-area 内边距（index.html:16-19）。
+**操作**：方向键/WASD 移动、Z 悔棋、R 重开、M 静音、Enter 上下文（菜单开始/通关继续/结算再战）、Esc 关版本面板（ui.js:223-239）；棋盘滑动 ≥20px（ui.js:241-258）；≤999px 屏上十字键 + 底部得分/最佳/步数 chip（ui.js:260-262；style.css:102-120,189-199）。
+**渲染/动画**：tile translate 百分比 + .12s 滑动、合并 130ms 后删源块 + pulse、生成 pop、得分飘字 rise .8s；busy 140ms 输入锁（ui.js:35-46,84-105,145-146；style.css:69-82,95-100）。
+**持久化**：`2048Best_{casual,normal,master}`、`2048Muted`、`2048SeenVersion`（ui.js:18-21,124,190；sfx.js:4,55）；旧版无持久化故无迁移。难度不落盘（C8）。
+**音效**：纯 WebAudio 合成（滑动 whoosh/合并音随 log2 升调/悔棋/通关/结束/纪录/开始/点击，sfx.js:39-58）；顶部单一静音键 + aria-pressed。
+**版本面板**：CHANGELOG 2 条 2.0.0/1.1.0 + current 标记 + NEW 徽标（ui.js:3-7,189-213；index.html:18,71）。
+**调试出口**：`window.Game2048`（S/start/restart/move/undo/setState/isOver/isWon/maxTile/continueGame/openMenu/openVer/toggleMute/setDiff/bests，ui.js:291-315）；引擎兼 module.exports 供 node 单测（engine.js:108）。
 
 ### 4.5 五子棋 · 双人/AI 合一（gomoku，v2.0.0 · 合并重构）
 
@@ -315,17 +322,18 @@ public/
 ## 6. 横切技术约定
 
 - **技术栈**：原生 HTML/CSS/JS（ES2015+），无框架、无共享库、无构建；象棋 legacy TS 工程不参与运行。
-- **视觉族**：重构系（snake/tetris/whackmole/calendar/gomoku/xiangqi）共享霓虹深色语言——aurora 背景 + 扫描线、`--cyan/--magenta/--acid/--amber` 色板、主题滚动条、卡片侧栏、overlay 结算/菜单/版本面板；plane/flappy/fighter 为各自独立实现的深色霓虹风格。
+- **视觉族**：重构系（snake/2048/tetris/whackmole/calendar/gomoku/xiangqi）共享霓虹深色语言——aurora 背景 + 扫描线、`--cyan/--magenta/--acid/--amber` 色板、主题滚动条、卡片侧栏、overlay 结算/菜单/版本面板；plane/flappy/fighter 为各自独立实现的深色霓虹风格。
 - **渲染**：canvas（snake/tetris/gomoku/xiangqi/plane/flappy/fighter）DPR≤2 且除 plane/tetris 外响应 resize 重建；DOM（2048/whackmole/calendar）。
 - **输入**：键盘 + 触摸/屏上按键双轨；棋类点选交叉点 + 键盘光标；fighter 纯键盘例外。
 - **音频**：全部 WebAudio 合成（旧 whackmole CDN mp3 已移除，旧 D8 消除）；重构系与 plane/flappy/fighter 均有顶部单一静音键且持久化；默认开启。
-- **结束反馈**：重构系与 plane/flappy 为页内结算层（含统计/奖牌/再来一局）；未改动的 2048/sokoban 仍为页内文字或 alert。
-- **版本管理**：JS `VERSION` + CHANGELOG + verOv 面板 + NEW 徽标 + `<game>SeenVersion` 已读键（snake/tetris/whackmole/calendar/gomoku/xiangqi/plane）；flappy/fighter 仅 HTML 硬编码（C9）。
+- **结束反馈**：重构系与 plane/flappy 为页内结算层（含统计/奖牌/再来一局）；未改动的 sokoban 仍为 alert。
+- **版本管理**：JS `VERSION` + CHANGELOG + verOv 面板 + NEW 徽标 + `<game>SeenVersion` 已读键（snake/2048/tetris/whackmole/calendar/gomoku/xiangqi/plane）；flappy/fighter 仅 HTML 硬编码（C9）。
 - **持久化总表**：
 
 | 游戏 | key |
 |---|---|
 | snake | snakeSeenVersion / snakeBest_{casual,normal,master} / snakeMuted |
+| 2048 | 2048SeenVersion / 2048Best_{casual,normal,master} / 2048Muted |
 | tetris | tetrisSeenVersion / tetrisDiff / tetrisBest.{casual,normal,hard} / tetrisMuted |
 | whackmole | whackmoleSeenVersion / moleBest_{casual,standard,master} / moleMuted |
 | calendar | calendarSeenVersion |
@@ -337,11 +345,11 @@ public/
 | whackmole 旧 / tetris 旧 | moleHigh / tetrisBest（迁移后删除） |
 | sokoban | sokoban_best_{0..3} |
 
-- **语言**：全站中文 UI（未改动模块残留英文 "Score:"/"Game Over" 除外）。
+- **语言**：全站中文 UI（未改动的 sokoban 残留英文除外）。
 
 ## 7. 已知缺陷与风险清单
 
-### 7.1 已解决（旧基线 b41b63e 编号 → 解决提交）
+### 7.1 已解决（编号 → 解决提交/方式）
 
 | 旧编号 | 描述 | 解决方式 |
 |---|---|---|
@@ -352,34 +360,34 @@ public/
 | D7 | 俄罗斯方块 resize/DPR 缺失 | 方块重构 `1e2340f`：resize 重算 + DPR≤2 |
 | D8 | 打地鼠 CDN mp3 依赖 | 打地鼠重构 `857c919`：WebAudio 合成 |
 | D10 | 五子棋 VCT 语义不符 | 五子棋重构 `77387a7`：重写决策管线 |
-| D11（部分） | 象棋触摸后 click 重复选中；方块 alert 结束 | 各自重构消除；2048 部分残留见 C12 |
+| D11（部分） | 象棋触摸后 click 重复选中；方块 alert 结束 | 各自重构消除；2048 alert 结束随重构消除（工作区，见 C12） |
+| C12 | 2048 4096+ 无配色、alert 式结束 | 2048 重构（工作区未提交，12-17）：vsuper 炽彩 + 页内结算层 |
 
 ### 7.2 现存清单
 
 | 编号 | 严重度 | 位置 | 描述 |
 |---|---|---|---|
 | C1 | 高（仓库卫生） | xiangqi/node_modules、全库 | node_modules 仍被跟踪；无 .gitignore |
-| C2 | 中（仓库卫生） | snake/game.js、gomoku/game.js、tetris/game.js、xiangqi/{src,dist,legacy.html} | 死文件与 legacy 工程留存，克隆体积与认知负担 |
+| C2 | 中（仓库卫生） | snake/game.js、2048/game.js、gomoku/game.js、tetris/game.js、xiangqi/{src,dist,legacy.html} | 死文件与 legacy 工程留存，克隆体积与认知负担 |
 | C3 | 高（功能） | sokoban/game.js:11-17,27-35,196-199 | 第 2/4 关箱目标数失衡不可通关（未改动） |
 | C4 | 低（体验） | sokoban/game.js:73,97-102,201-210 | 固定格宽 + 无触摸，移动端不可玩（与屏蔽一致） |
 | C5 | 中（边界） | calendar/js/app.js:236-241,281-285 | 1900-01/2100-12 的外月格可导航到 1899/2101（显示空但不崩溃） |
 | C6 | 低（数据） | calendar/js/app.js:42-43 | TODAY 启动时固定，跨日不刷新 |
 | C7 | 低（健壮） | plane/game.js:5,191,1055-1057；tetris/js/game.js:80 | DPR 启动后固定；plane 结算层未显示时 Enter 即可重开 |
-| C8 | 低（一致性） | flappy/game.js:34；whackmole/js/game.js:50 | 难度选择不落盘，刷新回默认档 |
+| C8 | 低（一致性） | flappy/game.js:34；whackmole/js/game.js:50；snake/js/ui.js:13；2048/js/ui.js:14 | 难度选择不落盘，刷新回默认档 |
 | C9 | 低（一致性） | flappy/index.html:33；fighter/index.html:18 | 版本仅 HTML 硬编码，无 JS 常量/版本面板 |
 | C10 | 中（需求缺口） | fighter/REQ.md:551-558 | nfWins/nfLastChars/nfStage 持久化与随机舞台未实现 |
 | C11 | 中（音频） | fighter/js/ui.js:175-184；audio.js:218-227 | BGM 暂停不停；静音期 tick 不推进，解除后追补过期音符 |
-| C12 | 低（polish） | 2048/index.html:53-63；2048/game.js:151-160 | 4096+ 无配色；alert 式结束（未改动模块） |
 
-## 8. 版本快照（基线 1b4c70c ＋ 工作区 snake 重构）
+## 8. 版本快照（基线 482fab1 ＋ 工作区 2048 重构）
 
 | 模块 | 版本标注 | 代码规模 | 上架状态 |
 |---|---|---|---|
-| 门户 index.html | v1.9.0（index.html:98） | 103 行 | — |
+| 门户 index.html | v1.10.0（index.html:98） | 103 行 | — |
 | snake | v2.0.0（js/ui.js:3） | 108 + 161 + 73 + 54 + 363 行（+死文件 350） | 上架（重构） |
 | tetris | v2.1.0（js/game.js:4） | 148 + 365 + 285 + 65 + 548 行 | 上架 |
 | whackmole | v2.0.0（js/game.js:2） | 116 + 288 + 358 + 71 行 | 上架 |
-| 2048 | v1.1.0（game.js:2） | 123 + 223 行 | 上架（未改动） |
+| 2048 | v2.0.0（js/ui.js:3） | 117 + 203 + 110 + 61 + 316 行（+死文件 223） | 上架（重构） |
 | gomoku | v2.0.0（js/ui.js:3） | 140 + 221 + 191 + 62 + 388 行 | 上架（合并双人） |
 | gomoku_pvp | v1.0.0（index.html:83） | 281 行 | 屏蔽·已并入 |
 | calendar | v2.0.0（js/app.js:4） | 125 + 399 + 349 + 342 行 | 上架 |
@@ -389,7 +397,7 @@ public/
 | flappy | v1.0.0（index.html:33） | 61 + 235 + 728 行 | 上架 |
 | fighter | v1.0.0（index.html:18） | 114 + 287 + js 3767 行 + REQ 657 行 | 上架 |
 
-## 9. 变更归档（b41b63e → 1b4c70c ＋ 工作区 snake 重构）
+## 9. 变更归档（b41b63e → 482fab1 ＋ 工作区 2048 重构）
 
 本节归档旧基线以来的全部调整轮次：提交映射、版本迁移与验收证据。需求侧基线文档另存 fighter/REQ.md（v1.0，2026-11-16，17 章：概述/范围/术语与输入记号/对局状态机/操作/战斗通用规则/通常技帧数据/角色/舞台/UI HUD/视觉动效/音频/技术/数值平衡/验收/里程碑/风险，REQ.md:19-633；声明不含代码）。
 
@@ -407,11 +415,13 @@ public/
 | `857c919` | 11-20 | whackmole + 门户 | 无 → 2.0.0 | 霓虹重构：三档/金鼠/连击倍率/炸弹/命数/准确率结算、WebAudio |
 | `77387a7` | 11-20 | gomoku + 门户 | 1.6.5 → 2.0.0 | 双人/AI 合一：五档 AI、执子选择、悔棋/提示/战绩、霓虹视觉；gomoku_pvp 屏蔽并入；门户 → 1.7.0 |
 | `1b4c70c` | 11-20 | xiangqi + 门户 | 1.0.2 → 2.0.0 | 静态模块化重写：完整规则+将死困毙、五档 AI（TT+qsearch）、中文着法谱、吃子 tray、霓虹棋局；legacy 工程保留；门户 → 1.8.0 |
-| 未提交（工作区） | 12-16 | snake + 门户 | 1.1.0 → 2.0.0 | 霓虹模块化重构：engine/sfx/ui 拆分、三档难度（速度曲线+得分倍率）、最高分按难度分 key、WebAudio+静音键、暂停层/失焦自动暂停、页内结算+新纪录徽标、版本面板、键盘+滑动+屏上十字键、≤999px chip 布局；旧 game.js 留死文件；门户 → 1.9.0 |
+| `482fab1` | 12-16 | snake + 门户 | 1.1.0 → 2.0.0 | 霓虹模块化重构：engine/sfx/ui 拆分、三档难度（速度曲线+得分倍率）、最高分按难度分 key、WebAudio+静音键、暂停层/失焦自动暂停、页内结算+新纪录徽标、版本面板、键盘+滑动+屏上十字键、≤999px chip 布局；旧 game.js 留死文件；门户 → 1.9.0 |
+| 未提交（工作区） | 12-17 | 2048 + 门户 | 1.1.0 → 2.0.0 | 霓虹模块化重构：engine/sfx/ui 拆分、三档难度（4 块概率/悔棋次数/得分倍率）、限次悔棋快照回退、2048 通关+继续挑战、最高分按难度分 key+新纪录徽标、页内结算取代 alert、4096+ 炽彩 vsuper、WebAudio+静音键、版本面板、键盘+滑动+屏上十字键、≤999px chip 布局；旧 game.js 留死文件；门户 → 1.10.0 |
 
 **验收证据**（会话内实测，临时脚本与截图已清理）
 
 - 贪吃蛇：引擎 node 单测 33/33（初始/移动/吃子增长/三档倍率与速度上下限/撞墙/咬己/追尾合法/禁 180°/转向队列/填满通关/随机 1000 步自洽）；headless Chrome CDP 68/68（菜单三档/NEW 首访/键盘转向与 180° 拒绝/真实 tick 吃子/暂停恢复/撞墙与咬己结算写盘/新纪录徽标/通关结算/静音刷新保持/版本面板 seen 键/难度分 key/3 轮重开稳定/五视口 1280×800·1024×768·820×1180·390×844·360×640 零溢出+滑动与屏上十字键）；10 张截图目视无缺陷；一次通过零控制台异常。
+- 2048：引擎 node 单测 30/30（合并一次规则/靠边优先/四向/不动不生成/概率随难度/通关/死局/clone 深拷贝/三档随机 600 步自洽）；headless Chrome CDP 66/66（菜单三档/NEW 首访/键盘移动+合并飘字/悔棋三次耗尽与计数递减/通关 3072+继续挑战/死局结算写盘+新纪录/大师悔棋 1/难度分 key/静音刷新保持/版本面板 seen 键/3 轮重开稳定/4096+ 炽彩/五视口 1280×800·1024×768·820×1180·390×844·360×640 零溢出+滑动与十字键）；12 张截图目视无缺陷；实测中修复悔棋次数回滚缺陷后复跑全绿，零控制台异常。
 - 象棋：引擎/AI node 单测 29/29（规则边界、五档战术、一步杀、困毙、着法文本、L5 中盘 428ms<1200ms）；headless Chrome CDP 57/57（菜单/pvp 真实点击落子吃子悔棋/将军与绝杀结算写盘/五档应答/执黑自动开局/思考中悔棋/键盘/静音持久化/版本面板/resize 保局/五视口 1280×800·1024×768·820×1180·390×844·360×640 零溢出+触控）；12 张截图目视无缺陷；实测中修复棋子 sprite 键错误导致的 draw 崩溃后复跑全绿。
 - 五子棋：CDP 39/39 + 五视口零溢出 + 10 截图目视；黑子辨识度修正后复跑复拍。
 - tetris/whackmole/calendar/plane/flappy/fighter：各轮交付前均经浏览器多视口实测（桌面+移动）与完整游玩循环验证后汇报。
