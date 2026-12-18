@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数独 · 霓虹九宫</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div id="brand">
+    <a id="backLink" href="../">← 游戏站</a>
+    <h1>🔢 数独</h1>
+  </div>
+  <div id="topBtns">
+    <button id="pauseBtn">⏸ 暂停</button>
+    <button id="restartBtn">↻ 重开</button>
+    <button id="menuBtn">菜单</button>
+    <button id="muteBtn" aria-pressed="false">🔊</button>
+    <button id="verBtn">v1.0.0<span id="newBadge" class="badge hidden">NEW</span></button>
+  </div>
+</header>
+
+<div id="app">
+  <div id="boardCol">
+    <div id="boardWrap">
+      <div id="board"></div>
+      <div id="blind" class="hidden"></div>
+    </div>
+    <div id="chipRow">
+      <span class="chip">用时<b id="chipTime">00:00</b></span>
+      <span class="chip">错误<b id="chipMiss">0</b></span>
+      <span class="chip">难度<b id="chipDiff">标准</b></span>
+    </div>
+    <div id="pad">
+      <button class="numBtn" data-v="1"><span class="d">1</span><span class="cnt">9</span></button>
+      <button class="numBtn" data-v="2"><span class="d">2</span><span class="cnt">9</span></button>
+      <button class="numBtn" data-v="3"><span class="d">3</span><span class="cnt">9</span></button>
+      <button class="numBtn" data-v="4"><span class="d">4</span><span class="cnt">9</span></button>
+      <button class="numBtn" data-v="5"><span class="d">5</span><span class="cnt">9</span></button>
+      <button class="numBtn" data-v="6"><span class="d">6</span><span class="cnt">9</span></button>
+      <button class="numBtn" data-v="7"><span class="d">7</span><span class="cnt">9</span></button>
+      <button class="numBtn" data-v="8"><span class="d">8</span><span class="cnt">9</span></button>
+      <button class="numBtn" data-v="9"><span class="d">9</span><span class="cnt">9</span></button>
+    </div>
+    <div id="actRow">
+      <button id="eraseBtn">⌫ 擦除</button>
+      <button id="notesBtn" aria-pressed="false">✎ 笔记</button>
+      <button id="hintBtn">💡 提示 <span id="hintCnt">3</span></button>
+      <button id="undoBtn">↩ 撤销</button>
+    </div>
+  </div>
+  <aside id="side">
+    <div class="card">
+      <div class="row"><span>用时</span><b id="timeEl" class="cyan">00:00</b></div>
+      <div class="row"><span>错误</span><b id="mistEl" class="amber">0</b></div>
+      <div class="row"><span>提示剩余</span><b id="hintEl" class="acid">3</b></div>
+      <div class="row"><span>最佳</span><b id="bestEl">—</b></div>
+      <div class="row"><span>难度</span><b id="diffEl">标准</b></div>
+    </div>
+    <div class="card" id="help">
+      <h3>操作</h3>
+      <p>点选格 / 方向键·WASD 移动光标</p>
+      <p>1-9 填数 · 0/退格 擦除 · N 笔记模式</p>
+      <p>H 提示 · Z 撤销 · R 重开 · P/Esc 暂停</p>
+      <p>每行、每列、每宫 1-9 各一次；填错计错误并红标。</p>
+      <p>用时越小越好，最佳按难度记录。</p>
+    </div>
+  </aside>
+</div>
+
+<div id="menuOv" class="ov">
+  <div class="panel">
+    <h2>🔢 数独</h2>
+    <p class="sub">霓虹九宫 · 三档唯一解挑战</p>
+    <div id="diffGrid"></div>
+    <button id="startBtn" class="primary">开始新局</button>
+    <button id="resumeBtn" class="link hidden">继续当前</button>
+    <button id="menuVerBtn" class="link">版本记录<span id="menuNewBadge" class="badge hidden">NEW</span></button>
+  </div>
+</div>
+
+<div id="overOv" class="ov hidden">
+  <div class="panel">
+    <h2 id="overTitle">🎉 完成</h2>
+    <p class="sub" id="overSub"></p>
+    <div id="recordBadge" class="recBadge hidden">★ 新纪录</div>
+    <div class="overStats">
+      <div class="stat"><span>用时</span><b id="overTime">00:00</b></div>
+      <div class="stat"><span>错误</span><b id="overMiss">0</b></div>
+      <div class="stat"><span>提示</span><b id="overHint">0</b></div>
+      <div class="stat"><span>最佳</span><b id="overBest">—</b></div>
+    </div>
+    <button id="againBtn" class="primary">再来一局</button>
+    <button id="overMenuBtn" class="link">返回菜单</button>
+  </div>
+</div>
+
+<div id="pauseOv" class="ov hidden">
+  <div class="panel">
+    <h2>⏸ 已暂停</h2>
+    <p class="sub">计时冻结 · 棋盘已遮罩防偷看</p>
+    <button id="pauseResumeBtn" class="primary">继续</button>
+  </div>
+</div>
+
+<div id="verOv" class="ov hidden">
+  <div class="panel">
+    <h2>版本记录</h2>
+    <div id="verCards"></div>
+    <button id="verCloseBtn" class="primary">关闭</button>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
