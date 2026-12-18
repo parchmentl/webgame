@@ -1,17 +1,103 @@
-<!doctype html>
-<html lang="zh-CN">
+<!DOCTYPE html>
+<html lang="zh">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>推箱子</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>推箱子 · 霓虹仓库</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>推箱子</h1>
-  <p>用方向键移动，推所有箱子到目标点获胜。</p>
-  <div id="version" class="version">v1.0.0</div>
-  <canvas id="board"></canvas>
-  <p><button id="reset">重置</button></p>
-  <script src="game.js"></script>
+<header id="top">
+  <div id="brand">
+    <a id="backLink" href="../">← 游戏站</a>
+    <h1>📦 推箱子</h1>
+  </div>
+  <div id="topBtns">
+    <button id="undoBtn" title="撤销 (Z)">↩ 撤销</button>
+    <button id="restartBtn" title="重开 (R)">重开</button>
+    <button id="menuBtn" title="选关 (Esc)">选关</button>
+    <button id="muteBtn" aria-pressed="false" title="静音 (M)">🔊</button>
+    <button id="verBtn">v2.0.0<span id="newBadge" class="badge hidden">NEW</span></button>
+  </div>
+</header>
+
+<main id="app">
+  <div id="boardWrap">
+    <div id="board"></div>
+    <div id="toast" class="hidden">⚠ 箱子卡死：Z 撤销 / R 重开</div>
+  </div>
+
+  <div id="chipRow">
+    <span class="chip">步数 <b id="chipMoves">0</b></span>
+    <span class="chip">最佳 <b id="chipBest">—</b></span>
+    <span class="chip">关卡 <b id="chipLvl">1/10</b></span>
+  </div>
+
+  <div id="dpad">
+    <button class="dbtn" id="dU" data-d="-1,0" aria-label="上">▲</button>
+    <button class="dbtn" id="dL" data-d="0,-1" aria-label="左">◀</button>
+    <button class="dbtn" id="dR" data-d="0,1" aria-label="右">▶</button>
+    <button class="dbtn" id="dD" data-d="1,0" aria-label="下">▼</button>
+  </div>
+
+  <aside id="side">
+    <div class="card" id="hud">
+      <div class="row"><span>关卡</span><b id="lvlEl">1/10 初推</b></div>
+      <div class="row"><span>步数</span><b id="movesEl" class="cyan">0</b></div>
+      <div class="row"><span>推动</span><b id="pushesEl">0</b></div>
+      <div class="row"><span>标准</span><b id="parEl" class="amber">5</b></div>
+      <div class="row"><span>最佳</span><b id="bestEl" class="acid">—</b></div>
+    </div>
+    <div class="card" id="help">
+      <h3>操作</h3>
+      <p>方向键 / WASD 移动并推箱</p>
+      <p>↩ 撤销 · Z 撤销 · R 重开</p>
+      <p>Esc 选关 · M 静音</p>
+      <p>移动端：滑动棋盘或十字键</p>
+      <p>把所有箱子推到酸绿目标点即过关；步数 ≤ 标准得三星。</p>
+    </div>
+  </aside>
+</main>
+
+<div id="menuOv" class="ov">
+  <div class="panel">
+    <h2>📦 推箱子</h2>
+    <p class="sub">霓虹仓库 · 十关渐进，三星挑战</p>
+    <div id="lvlGrid"></div>
+    <button id="startBtn" class="primary">开始游戏</button>
+    <button id="resumeBtn" class="link hidden">继续当前局</button>
+    <button id="menuVerBtn" class="link">版本记录<span id="menuNewBadge" class="badge hidden">NEW</span></button>
+  </div>
+</div>
+
+<div id="overOv" class="ov hidden">
+  <div class="panel">
+    <h2 id="overTitle">🎉 过关</h2>
+    <p class="sub" id="overSub">所有箱子已归位</p>
+    <div id="overStars"><span>★</span><span>★</span><span>★</span></div>
+    <div id="recordBadge" class="recBadge hidden">★ 新纪录</div>
+    <div class="overStats">
+      <div class="stat"><span>步数</span><b id="overMoves">0</b></div>
+      <div class="stat"><span>推动</span><b id="overPushes">0</b></div>
+      <div class="stat"><span>标准</span><b id="overPar">0</b></div>
+      <div class="stat"><span>最佳</span><b id="overBest">—</b></div>
+    </div>
+    <button id="nextBtn" class="primary">下一关</button>
+    <button id="againBtn" class="link">重玩本关</button>
+    <button id="overMenuBtn" class="link">返回选关</button>
+  </div>
+</div>
+
+<div id="verOv" class="ov hidden">
+  <div class="panel">
+    <h2>版本记录</h2>
+    <div id="verCards"></div>
+    <button id="verCloseBtn" class="primary">关闭</button>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/ui.js"></script>
 </body>
 </html>
