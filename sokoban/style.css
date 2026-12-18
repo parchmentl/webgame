@@ -187,3 +187,4 @@ h1 { margin: 0; font-size: 20px; letter-spacing: 1px; white-space: nowrap; }
   #lvlGrid { grid-template-columns: repeat(5, 1fr); gap: 5px; }
   .panel { padding: 20px 14px; }
 }
+button { touch-action: manipulation; }
