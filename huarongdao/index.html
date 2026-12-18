@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>华容道 · 霓虹六阵</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <a id="backLink" href="../">← 合集</a>
+    <h1>华容道</h1>
+    <div id="topBtns">
+      <button id="pauseBtn" type="button">⏸ 暂停</button>
+      <button id="restartBtn" type="button">↻ 重开</button>
+      <button id="menuBtn" type="button">☰ 菜单</button>
+      <button id="muteBtn" type="button" aria-pressed="false">🔊</button>
+      <button id="verBtn" type="button">v1.0.0<span id="newBadge" class="badge hidden">NEW</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="boardWrap">
+      <div id="board"></div>
+      <div id="gate"><i>▼</i><span>出口</span><i>▼</i></div>
+      <div id="blind" class="hidden"></div>
+    </div>
+    <div id="chipRow">
+      <span class="chip">⏱ <b id="chipTime">00:00</b></span>
+      <span class="chip">👣 <b id="chipMoves">0 步</b></span>
+      <span class="chip">🏯 <b id="chipLayout">齐头并进</b></span>
+    </div>
+    <div id="ctrlRow">
+      <div id="dpad">
+        <button class="dpBtn up" data-dx="0" data-dy="-1" type="button" aria-label="上">▲</button>
+        <button class="dpBtn left" data-dx="-1" data-dy="0" type="button" aria-label="左">◀</button>
+        <button class="dpBtn right" data-dx="1" data-dy="0" type="button" aria-label="右">▶</button>
+        <button class="dpBtn down" data-dx="0" data-dy="1" type="button" aria-label="下">▼</button>
+      </div>
+      <div id="actRow">
+        <button id="undoBtn" type="button">↩ 悔一步</button>
+        <button id="hintBtn" type="button">💡 提示 <b id="hintCnt">3</b></button>
+      </div>
+    </div>
+  </main>
+
+  <aside id="side">
+    <div class="stat"><span>用时</span><strong id="timeEl">00:00</strong></div>
+    <div class="stat"><span>步数</span><strong id="movesEl">0</strong></div>
+    <div class="stat"><span>最优</span><strong id="parEl">85</strong></div>
+    <div class="stat"><span>最佳</span><strong id="bestEl">—</strong></div>
+    <div class="stat"><span>星级</span><strong id="starsEl" class="acid">☆☆☆</strong></div>
+    <div class="stat"><span>阵法</span><strong id="layEl">齐头并进</strong></div>
+    <ul id="help">
+      <li>拖拽棋子滑动，或点选后方向键 / WASD / 十字键移动</li>
+      <li>Tab 切换选中棋子；Z 悔一步；H 提示最优路</li>
+      <li>曹操（红）移至底部出口即脱困通关</li>
+      <li>步数按格计；≤ 最优步数三星</li>
+      <li>R 重开；P / Esc 暂停；M 静音</li>
+    </ul>
+  </aside>
+</div>
+
+<div id="menuOv" class="ov">
+  <div class="panel">
+    <h2>选择阵法</h2>
+    <p class="sub">六阵渐进 · 全阵经求解器校验可解 · 通关解锁下一阵</p>
+    <div id="layGrid"></div>
+    <div class="row">
+      <button id="startBtn" class="primary" type="button">开始破阵</button>
+      <button id="resumeBtn" class="hidden" type="button">继续本局</button>
+      <button id="menuVerBtn" type="button">版本<span id="menuNewBadge" class="badge hidden">NEW</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="overOv" class="ov hidden">
+  <div class="panel">
+    <h2 id="overTitle">曹操脱困</h2>
+    <p class="sub" id="overSub"></p>
+    <span id="recordBadge" class="badge hidden">新纪录</span>
+    <div id="overStats">
+      <div class="stat"><span>步数</span><strong id="overMoves">0</strong></div>
+      <div class="stat"><span>用时</span><strong id="overTime">00:00</strong></div>
+      <div class="stat"><span>星级</span><strong id="overStars" class="acid">★★★</strong></div>
+      <div class="stat"><span>提示</span><strong id="overHint">0</strong></div>
+      <div class="stat"><span>最佳</span><strong id="overBest">—</strong></div>
+    </div>
+    <div class="row">
+      <button id="nextBtn" class="primary" type="button">下一阵 →</button>
+      <button id="againBtn" type="button">再来一局</button>
+      <button id="overMenuBtn" type="button">菜单</button>
+    </div>
+  </div>
+</div>
+
+<div id="pauseOv" class="ov hidden">
+  <div class="panel">
+    <h2>已暂停</h2>
+    <p class="sub">棋盘已遮罩，计时冻结</p>
+    <div class="row"><button id="pauseResumeBtn" class="primary" type="button">继续破阵</button></div>
+  </div>
+</div>
+
+<div id="verOv" class="ov hidden">
+  <div class="panel">
+    <h2>版本记录</h2>
+    <div id="verCards"></div>
+    <div class="row"><button id="verCloseBtn" class="primary" type="button">关闭</button></div>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>

@@ -3,11 +3,11 @@
 | 项 | 值 |
 |---|---|
 | 文档性质 | 描述性规格：忠实记录当前代码的实际行为，作为后续迭代的需求基线 |
-| 基线提交 | `482fab1`（main，snake 重构）＋工作区未提交的 2048 重构、minesweeper 新增、sokoban 重构重新上架与 sudoku 新增（门户 v1.13.0）；本文件 SPEC.md 为未跟踪新增 |
+| 基线提交 | `482fab1`（main，snake 重构）＋工作区未提交的 2048 重构、minesweeper 新增、sokoban 重构重新上架、sudoku 新增与 huarongdao 新增（门户 v1.14.0）；本文件 SPEC.md 为未跟踪新增 |
 | 编写日期 | 2026-11-16（基线 `b41b63e`）／最近更新 2026-12-18 |
 | 远程仓库 | `git@github.com:parchmentl/webgame.git`（remote 名 `webpub`） |
-| 覆盖范围 | 门户 + 14 个子应用（13 个已上架，1 个已屏蔽：gomoku_pvp） |
-| 证据约定 | 所有行为结论均附 `文件:行号`；2048、minesweeper、sokoban、sudoku 与门户行号以当前工作区（未提交）为准，snake 以 `482fab1` 为准，其余模块以基线提交 `1b4c70c` 为准；自 `b41b63e` 未改动的模块（gomoku_pvp/README）行号与旧基线一致 |
+| 覆盖范围 | 门户 + 15 个子应用（14 个已上架，1 个已屏蔽：gomoku_pvp） |
+| 证据约定 | 所有行为结论均附 `文件:行号`；2048、minesweeper、sokoban、sudoku、huarongdao 与门户行号以当前工作区（未提交）为准，snake 以 `482fab1` 为准，其余模块以基线提交 `1b4c70c` 为准；自 `b41b63e` 未改动的模块（gomoku_pvp/README）行号与旧基线一致 |
 | 变更归档 | 历次调整的提交映射、版本迁移动因与验收证据见 §9 |
 
 ---
@@ -29,7 +29,7 @@
 
 ```
 public/
-├── index.html          门户（v1.13.0）
+├── index.html          门户（v1.14.0）
 ├── README.md           （自 b41b63e 未改动）
 ├── SPEC.md             本文件（未跟踪）
 ├── snake/              贪吃蛇    index.html + style.css + js/{engine,sfx,ui}.js
@@ -41,6 +41,7 @@ public/
 │   └── game.js         旧版死文件（不被引用，内含 v1.1.0）
 ├── minesweeper/        扫雷      index.html + style.css + js/{engine,sfx,ui}.js（新增）
 ├── sudoku/             数独      index.html + style.css + js/{engine,sfx,ui}.js（新增）
+├── huarongdao/         华容道    index.html + style.css + js/{engine,sfx,ui}.js（新增）
 ├── gomoku/             五子棋(双人/AI) index.html + style.css + js/{engine,sfx,ui}.js
 │   └── game.js         旧 AI 版死文件（不被引用）
 ├── gomoku_pvp/         五子棋双人 单文件（已屏蔽，功能并入 gomoku，目录保留）
@@ -62,14 +63,14 @@ public/
 - 象棋根 index.html 已改为静态模块化入口（xiangqi/index.html:148-151 顺序引用 engine→ai→sfx→ui），旧 Vite 开发入口不再被门户指向；`npm run dev` 仅对 legacy 工程有意义。
 - 仓库无 `.gitignore`、无根级 package.json、无入库测试、无 CI；测试以会话内临时脚本执行后清理（§9 验收证据）。
 
-## 3. 门户首页（index.html，v1.13.0）
+## 3. 门户首页（index.html，v1.14.0）
 
 - 单文件深色卡片页：径向渐变背景（#1f2430→#05070b）+ 毛玻璃容器，标题 "MU 的小游戏"，副标题 "一些摸鱼小游戏，随时点开玩一局。"（index.html:14,80-81）。
 - 入口为纵向按钮列表（宽 240px，emoji 图标 + 中文名），hover 上浮 + 阴影（index.html:44-65）。
-- **已上架 13 项**（index.html:89-102）：贪吃蛇、俄罗斯方块、打地鼠、飞机大战、暮色飞鸟、霓虹拳影(双人)、2048、扫雷、数独、五子棋(双人/AI)、万年历、中国象棋(双人/AI)、推箱子。
+- **已上架 14 项**（index.html:89-103）：贪吃蛇、俄罗斯方块、打地鼠、飞机大战、暮色飞鸟、霓虹拳影(双人)、2048、扫雷、数独、五子棋(双人/AI)、万年历、中国象棋(双人/AI)、推箱子、华容道。
 - **移动端隐藏 1 项**：霓虹拳影(双人) 入口加 `desktopOnly` 类，≤999px 或粗指针时 `display:none`（index.html:75-77,94）；桌面可见、移动不可见（纯键盘双人不适配触摸）。
 - **已屏蔽 1 项**（HTML 注释）：五子棋(双人) `./gomoku_pvp/`（index.html:99，注明"已并入 ./gomoku/"）；推箱子原屏蔽入口经 12-18 重构后解注释重新上架（index.html:102）。
-- 页脚版本号 v1.13.0（index.html:105）。
+- 页脚版本号 v1.14.0（index.html:106）。
 - 无导航栏、无搜索/分类、无游玩统计、无脚本；纯静态链接页。
 
 ## 4. 游戏功能规格
@@ -345,6 +346,30 @@ public/
 **版本面板**：CHANGELOG 1 条 1.0.0 + current 标记 + NEW 徽标（ui.js:3-6,209-236；index.html:20）。
 **调试出口**：`window.Sudoku`（S/VERSION/bests/fmt/diffSel/notesMode/sel/start/restart/select/undo/hint/pause/resume/openMenu/openVer/toggleMute/toggleNotes/placeAt/erase/setDiff/setBoard/isWon/elapsed/mistakes，ui.js:339-358）；引擎兼 module.exports 供 node 单测（engine.js:150-152）。
 
+### 4.14 华容道（huarongdao，v1.0.0 · 新增·霓虹滑块）
+
+**文件**：index.html 117 行 + style.css 199 行 + js/engine.js 116 行（规则+BFS 求解器）+ js/sfx.js 35 行 + js/ui.js 436 行；引用顺序 engine→sfx→ui（index.html:114-116）。无旧版死文件（旧单文件原型仅存会话临时目录，未入库）。
+
+| 项 | 规格 | 证据 |
+|---|---|---|
+| 棋盘 | 4×5 DOM 绝对定位十子：曹操 2×2／关羽 2×1／四将 1×2／四兵 1×1；出口居底中两格宽 | engine.js:2-5；ui.js:31-47；index.html:26 |
+| 六阵 | 齐头并进 85／兵分三路 99／指挥若定 100／层层设防 101／水泄不通 114／横刀立马 116，par 升序横刀立马压轴；全阵 BFS 校验可解 | engine.js:6-14,43-69 |
+| 求解器 | BFS 规范化键 cao\|guan\|sorted(verts)\|sorted(solds)，节点上限 300000；par 即最优步数（按格计，与 BFS 边同口径） | engine.js:38-69 |
+| 移动 | maxSlide 碰撞夹取防穿子；move 按格推 hist 快照；曹操左上抵 13 即 won | engine.js:78-97 |
+| 撤销 | 无限悔一步快照回退；终局拒绝 | engine.js:99-103；ui.js:204-209 |
+| 提示 | 每局 3 次，BFS 最优路首步 {id,dx,dy,dist}；酸绿环+方向箭头 2600ms token 清除 | engine.js:105-110；ui.js:210-221 |
+| 三星 | ≤par 三星／≤ceil(par×1.3) 两星／否则一星 | engine.js:70 |
+| 计时 | 毫秒累加折秒 250ms tick；暂停冻结 + blind 斜纹遮罩防偷看 + 切后台/失焦自动暂停 | ui.js:387-400,280-290,384-385；style.css:88-92 |
+| 胜利 | 曹操出口脱困动画（.exit 下沉淡出）+ 过关扫光 + 750ms 页内结算（步数/用时/星级/提示/最佳 + 新纪录徽标），overToken 防串局 | ui.js:71-79,222-256；style.css:74-79,126 |
+
+**操作**：拖拽滑动（8px 轴向锁定 + maxSlide×step 夹取 + round(off/step) 提交，<8px 点按选中）／点选+方向键·WASD／屏上十字键三输入；Tab 循环换子、Z/U 悔一步、H 提示、R 重开、M 静音、P/Esc 暂停（ui.js:157-203,334-367；index.html:33-40）。
+**渲染**：盘宽 = max(220, min(容器宽−4, (容器高−4)×0.8, 460))、高 = 宽×1.25，cs/step 随 resize 重算；`#board overflow:hidden` 夹掉视口切换瞬态棋子溢出（防移动布局视口 latch），出口 gate 改挂 boardWrap 按棋盘 offset 定位避免被裁（ui.js:48-60；style.css:67-68,80-87）；四色子曹操品红/关羽青/将蓝/兵灰 + 选中青环/提示酸环箭头（style.css:100-124）；≤999px 隐侧栏改底部用时/步数/阵法 chip，≤440px 隐标题+顶栏紧凑（style.css:185-199）。
+**进度**：逐阵解锁 hrdUnlock（通关解锁下一阵），锁卡 bump+shake 拒选；最佳 {moves,time,stars} 步少优先同比时、星级只升不降；新纪录徽标（ui.js:222-235,108-129）。
+**持久化**：`hrdBest_{0..5}` / `hrdUnlock` / `hrdLayout` / `hrdMuted` / `hrdSeenVersion`（ui.js:13-23,229-235,261,298；sfx.js:2,22）。
+**音效**：纯 WebAudio 合成（select/slide/bump/undo/hint/pause/start/click/win/record/unlocked 解锁 jingle，sfx.js:10-33）；顶部单一静音键 + aria-pressed。
+**版本面板**：CHANGELOG 1 条 1.0.0 + current 标记 + NEW 徽标（顶栏绝对角标防撑宽）（ui.js:3-6,297-325；style.css:60-61）。
+**调试出口**：`window.Huarong`（S/VERSION/bests/fmt/starStr/unlock/layoutSel/sel/start/restart/select/undo/hint/pause/resume/openMenu/openVer/toggleMute/move/moveSel/maxSlide/setLayout/setBoard/isWon/elapsed/moves/par，ui.js:415-436）；引擎兼 module.exports 供 node 单测（engine.js:114-116）。
+
 ## 5. 万年历（calendar，v2.0.0 · 重构·真实万年历）
 
 **文件**：index.html 125 行 + style.css 399 行 + js/core.js 349 行（数据层）+ js/app.js 342 行（视图）；引用 index.html:7,123-124。旧 script.js 已删除。
@@ -374,12 +399,12 @@ public/
 ## 6. 横切技术约定
 
 - **技术栈**：原生 HTML/CSS/JS（ES2015+），无框架、无共享库、无构建；象棋 legacy TS 工程不参与运行。
-- **视觉族**：重构系（snake/2048/minesweeper/sokoban/sudoku/tetris/whackmole/calendar/gomoku/xiangqi）共享霓虹深色语言——aurora 背景 + 扫描线、`--cyan/--magenta/--acid/--amber` 色板、主题滚动条、卡片侧栏、overlay 结算/菜单/版本面板；plane/flappy/fighter 为各自独立实现的深色霓虹风格。
-- **渲染**：canvas（snake/tetris/gomoku/xiangqi/plane/flappy/fighter）DPR≤2 且除 plane/tetris 外响应 resize 重建；DOM（2048/minesweeper/sokoban/sudoku/whackmole/calendar）。
-- **输入**：键盘 + 触摸/屏上按键双轨；棋类点选交叉点 + 键盘光标；扫雷点按/右键/长按/键盘光标三输入；推箱子键盘+滑动+十字键三输入；数独键盘光标+点选+屏上数字键盘三输入；fighter 纯键盘例外。
+- **视觉族**：重构系（snake/2048/minesweeper/sokoban/sudoku/huarongdao/tetris/whackmole/calendar/gomoku/xiangqi）共享霓虹深色语言——aurora 背景 + 扫描线、`--cyan/--magenta/--acid/--amber` 色板、主题滚动条、卡片侧栏、overlay 结算/菜单/版本面板；plane/flappy/fighter 为各自独立实现的深色霓虹风格。
+- **渲染**：canvas（snake/tetris/gomoku/xiangqi/plane/flappy/fighter）DPR≤2 且除 plane/tetris 外响应 resize 重建；DOM（2048/minesweeper/sokoban/sudoku/huarongdao/whackmole/calendar）。
+- **输入**：键盘 + 触摸/屏上按键双轨；棋类点选交叉点 + 键盘光标；扫雷点按/右键/长按/键盘光标三输入；推箱子键盘+滑动+十字键三输入；数独键盘光标+点选+屏上数字键盘三输入；华容道拖拽滑动+点选方向键+屏上十字键三输入；fighter 纯键盘例外。
 - **音频**：全部 WebAudio 合成（旧 whackmole CDN mp3 已移除，旧 D8 消除）；重构系与 plane/flappy/fighter 均有顶部单一静音键且持久化；默认开启。
 - **结束反馈**：重构系与 plane/flappy 为页内结算层（含统计/奖牌/再来一局）；旧 sokoban alert 随重构消除。
-- **版本管理**：JS `VERSION` + CHANGELOG + verOv 面板 + NEW 徽标 + `<game>SeenVersion` 已读键（snake/2048/minesweeper/sokoban/sudoku/tetris/whackmole/calendar/gomoku/xiangqi/plane）；flappy/fighter 仅 HTML 硬编码（C9）。
+- **版本管理**：JS `VERSION` + CHANGELOG + verOv 面板 + NEW 徽标 + `<game>SeenVersion` 已读键（snake/2048/minesweeper/sokoban/sudoku/huarongdao/tetris/whackmole/calendar/gomoku/xiangqi/plane）；flappy/fighter 仅 HTML 硬编码（C9）。
 - **持久化总表**：
 
 | 游戏 | key |
@@ -398,6 +423,7 @@ public/
 | whackmole 旧 / tetris 旧 | moleHigh / tetrisBest（迁移后删除） |
 | sokoban | sokobanSeenVersion / sokobanBest_{0..9} / sokobanUnlock / sokobanMuted（旧 sokoban_best_{0..3} 启动删除） |
 | sudoku | sudokuSeenVersion / sudokuBest_{casual,normal,master} / sudokuDiff / sudokuMuted |
+| huarongdao | hrdSeenVersion / hrdBest_{0..5} / hrdUnlock / hrdLayout / hrdMuted |
 
 - **语言**：全站中文 UI。
 
@@ -433,11 +459,11 @@ public/
 | C10 | 中（需求缺口） | fighter/REQ.md:551-558 | nfWins/nfLastChars/nfStage 持久化与随机舞台未实现 |
 | C11 | 中（音频） | fighter/js/ui.js:175-184；audio.js:218-227 | BGM 暂停不停；静音期 tick 不推进，解除后追补过期音符 |
 
-## 8. 版本快照（基线 482fab1 ＋ 工作区 2048 重构、minesweeper 新增、sokoban 重构与 sudoku 新增）
+## 8. 版本快照（基线 482fab1 ＋ 工作区 2048 重构、minesweeper 新增、sokoban 重构、sudoku 新增与 huarongdao 新增）
 
 | 模块 | 版本标注 | 代码规模 | 上架状态 |
 |---|---|---|---|
-| 门户 index.html | v1.13.0（index.html:105） | 110 行 | — |
+| 门户 index.html | v1.14.0（index.html:106） | 111 行 | — |
 | snake | v2.0.0（js/ui.js:3） | 108 + 161 + 73 + 54 + 363 行（+死文件 350） | 上架（重构） |
 | tetris | v2.1.0（js/game.js:4） | 148 + 365 + 285 + 65 + 548 行 | 上架 |
 | whackmole | v2.0.0（js/game.js:2） | 116 + 288 + 358 + 71 行 | 上架 |
@@ -448,12 +474,13 @@ public/
 | calendar | v2.0.0（js/app.js:4） | 125 + 399 + 349 + 342 行 | 上架 |
 | sokoban | v2.0.0（js/ui.js:3） | 102 + 188 + 162 + 55 + 325 行（+死文件 243） | 上架（重构重新上架） |
 | sudoku | v1.0.0（js/ui.js:3） | 118 + 189 + 152 + 43 + 358 行 | 上架（新增） |
+| huarongdao | v1.0.0（js/ui.js:3） | 117 + 199 + 116 + 35 + 436 行 | 上架（新增） |
 | xiangqi | v2.0.0（js/ui.js:3） | 152 + 241 + 204 + 266 + 61 + 516 行 | 上架（合并双人/AI） |
 | plane | v1.3.0（game.js:6） | 350 + 1144 行 | 上架 |
 | flappy | v1.0.0（index.html:33） | 61 + 235 + 728 行 | 上架 |
 | fighter | v1.0.0（index.html:18） | 114 + 287 + js 3767 行 + REQ 657 行 | 上架 |
 
-## 9. 变更归档（b41b63e → 482fab1 ＋ 工作区 2048 重构、minesweeper 新增、sokoban 重构与 sudoku 新增）
+## 9. 变更归档（b41b63e → 482fab1 ＋ 工作区 2048 重构、minesweeper 新增、sokoban 重构、sudoku 新增与 huarongdao 新增）
 
 本节归档旧基线以来的全部调整轮次：提交映射、版本迁移与验收证据。需求侧基线文档另存 fighter/REQ.md（v1.0，2026-11-16，17 章：概述/范围/术语与输入记号/对局状态机/操作/战斗通用规则/通常技帧数据/角色/舞台/UI HUD/视觉动效/音频/技术/数值平衡/验收/里程碑/风险，REQ.md:19-633；声明不含代码）。
 
@@ -477,6 +504,7 @@ public/
 | 未提交（工作区） | 12-18 | 门户 | 1.11.0 → 1.11.1 | 霓虹拳影(双人) 入口加 desktopOnly：≤999px 或粗指针隐藏（纯键盘双人不适配触摸），桌面保留；移动可见入口 11→10 |
 | 未提交（工作区） | 12-18 | sokoban + 门户 | 1.0.1 → 2.0.0 | 霓虹仓库重构重新上架：engine/sfx/ui 模块化、十关渐进手工关全经 BFS 求解器校验可解（初设四张地图不可解/状态空间超 cap 重设计）、par 三星评级、最佳按关持久化+新纪录徽标、逐关解锁、无限撤销+角死锁横幅、DOM 棋盘滑动动画+归位酸绿+过关扫光、键盘+滑动+十字键三输入、WebAudio+静音键、页内结算取代 alert、版本面板+NEW、≤999px chip 布局；旧 game.js 留死文件、旧成绩键启动删除；门户解屏蔽推箱子入口 → 1.12.0 |
 | 未提交（工作区） | 12-18 | sudoku 新增 + 门户 | — → 1.0.0 | 霓虹数独首版：engine/sfx/ui 模块化、三档唯一解挖洞生成（休闲 40/标准 32/大师 26 提示数）、笔记模式+落子自动清同伴笔记、错误计数+冲突红标+同行列宫/同数字高亮、3 次提示+无限撤销+擦除+重开、计时+暂停遮罩防偷看+切后台自动暂停、最佳按难度持久化+新纪录、键盘光标+点选+屏上数字键盘三输入、WebAudio+静音键、页内结算、版本面板+NEW、≤999px chip 布局；门户 → 1.13.0 |
+| 未提交（工作区） | 12-18 | huarongdao 新增 + 门户 | — → 1.0.0 | 霓虹华容道首版（忽略旧单文件原型全新实现）：engine/sfx/ui 模块化、六阵渐进（齐头并进→横刀立马）全阵 BFS 校验可解且 par 为最优步数（85→116）、拖拽滑动+点选方向键+屏上十字键三输入（碰撞夹取防穿子）、步数按格计+无限悔一步+每局 3 次 BFS 最优路提示、计时+暂停遮罩防偷看+切后台自动暂停、最佳步数/用时/三星按阵持久化+逐阵解锁+新纪录徽标、曹操出口脱困动画+过关扫光+页内结算、WebAudio+静音键、版本面板+NEW、≤999px chip 布局；门户 → 1.14.0 |
 
 **验收证据**（会话内实测，临时脚本与截图已清理）
 
@@ -485,6 +513,7 @@ public/
 - 扫雷：引擎 node 单测 39/39（三档尺寸雷数/转置/角边心邻域/首点八邻禁雷/洪泛不翻雷/数字全盘点验/插旗拔旗拒绝域/chord 旗匹配与错旗触雷/终局拒操作/通关自动插旗/三档随机自弈不变量）；headless Chrome CDP 86/86（菜单三档+NEW/首点保护洪泛/右键与旗标模式插拔旗/键盘光标 F 旗回车翻/chord 开邻与旗数不足拒绝/触雷爆点揭雷结算/通关写盘+新纪录/慢局无徽标/暂停冻结计时/静音刷新保持/版本面板 seen 键/3 轮重开稳定/五视口 1280×800·1024×768·820×1180·390×844·360×640 零溢出+大师转置+触摸点按长按）；12 张截图目视无缺陷；实测中修复右键 contextmenu 与 pointerup 事件序竞态（suppress 残留吞点击）后复跑全绿，零控制台异常。
 - 推箱子：引擎 node 单测 69/69（十关箱目标相等/BFS 可解/par≥最优/解法回放通关/撞墙与推箱拒绝/撤销全量回退与空栈/moves=快照数/死锁三态/箱后墙与箱后箱拒推/三关随机自弈不变量）；headless Chrome CDP 71/71（菜单十关九锁+NEW/键盘通关三星+纪录+解锁写盘/下一关推箱撤销重开/死局横幅+Esc 继续+撤销消横幅/锁定关拒绝/版本面板 seen 键/静音刷新保持/3 轮重开稳定/五视口 1280×800·1024×768·820×1180·390×844·360×640 零溢出+滑动与十字键）；12 张截图目视无缺陷；实测中修复移动 grid 撑开横溢（minmax(0,1fr)+touch-action:none）与 360 顶栏按钮换行后复跑全绿，零控制台异常。
 - 数独：引擎 node 单测 51/51（三档唯一解/提示数带/解行列宫完备/生成耗时/提示格拒填拒笔记/笔记置翻/错填计错误/撤销回退 board+notes/正确落子清同伴笔记/冲突同伴检出/提示消耗与耗尽/暂停终局拒操作/末格通关/三档随机自弈不变量）；headless Chrome CDP 75/75（菜单三档+NEW/点选与键盘填数/错填红标/笔记渲染/擦除撤销/提示计数/暂停冻结+遮罩+继续走时/末格通关结算写盘+新纪录/再来一局重置/大师档写盘/重开回初始/版本面板 seen 键/静音与难度刷新保持/3 轮稳定/五视口 1280×800·1024×768·820×1180·390×844·360×640 零溢出+点选与屏上数字键盘）；门户 6/6（13 入口/数独在列/v1.13.0/可达/无横溢）；12 张截图目视无缺陷；实测中修复计时 tick 取整恒 0 缺陷（改毫秒累加进位秒）后复跑全绿，零控制台异常。
+- 华容道：引擎 node 单测 77/77（六阵空格/满盘/BFS 可解/par 带/PAR 一致/耗时、create/maxSlide 夹取/越界/撞子拒移/undo 回退/hint 计数与 dist 递减/耗尽/构造末步通关/终局与暂停拒操作/三星阈值/规范化键兵将互换同键曹关异键/三阵 300 步随机自弈不变量+全悔回初始）；headless Chrome CDP 74/74（首访菜单六卡五锁+NEW/锁阵拒选/出口居底中几何/点选+键盘+越界拒移+悔一步/拖拽夹取与到底撞子拒拖/Tab 换子+十字键/提示计数高亮方向与沿提示落子消提示/暂停遮罩冻结与继续走时/重开重置/末步通关结算+新纪录+写盘+解锁+三星+下一阵/再来重置/解锁后锁数与最佳上卡/继续本局保局/版本面板 seen 键+NEW 消除/静音与阵法刷新保持/3 轮重开稳定/五视口 1280×800·1024×768·820×1180·390×844·360×640 零溢出+触摸拖拽与十字键/门户 5 项 14 入口·华容道在列·v1.14.0·可达·无横溢）；10 张截图目视无缺陷；实测中修复移动视口瞬态溢出 latch（desktop→mobile 切换瞬间棋盘旧内联宽与 col3 棋子瞬态超宽致 Chrome 布局视口扩张锁定：#board max-width/max-height:100%+overflow:hidden 夹瞬态、出口 gate 改挂 boardWrap 防被裁）与顶栏 NEW 徽标撑宽（改绝对角标）后复跑全绿，零控制台异常。
 - 象棋：引擎/AI node 单测 29/29（规则边界、五档战术、一步杀、困毙、着法文本、L5 中盘 428ms<1200ms）；headless Chrome CDP 57/57（菜单/pvp 真实点击落子吃子悔棋/将军与绝杀结算写盘/五档应答/执黑自动开局/思考中悔棋/键盘/静音持久化/版本面板/resize 保局/五视口 1280×800·1024×768·820×1180·390×844·360×640 零溢出+触控）；12 张截图目视无缺陷；实测中修复棋子 sprite 键错误导致的 draw 崩溃后复跑全绿。
 - 五子棋：CDP 39/39 + 五视口零溢出 + 10 截图目视；黑子辨识度修正后复跑复拍。
 - tetris/whackmole/calendar/plane/flappy/fighter：各轮交付前均经浏览器多视口实测（桌面+移动）与完整游玩循环验证后汇报。
