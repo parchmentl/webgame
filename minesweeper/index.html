@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>扫雷 · 霓虹版</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <a id="homeLink" href="../index.html">← 游戏站</a>
+    <h1>💣 扫雷</h1>
+    <div class="topBtns">
+      <button id="flagBtn" class="tbtn" aria-pressed="false" title="旗标模式：点按即插旗">🚩</button>
+      <button id="pauseBtn" class="tbtn" title="暂停 (P)">⏸</button>
+      <button id="restartBtn" class="tbtn" title="重开 (R)">重开</button>
+      <button id="muteBtn" class="tbtn" aria-pressed="false" title="静音 (M)">🔊</button>
+      <button id="verBtn" class="tbtn" title="版本记录">v1.0.0<span id="newBadge" class="newBadge hidden">NEW</span></button>
+    </div>
+  </header>
+  <main id="main">
+    <div id="stage">
+      <div id="boardWrap">
+        <div id="board"></div>
+        <div id="sparks"></div>
+        <div id="flash"></div>
+      </div>
+      <div id="chipRow">
+        <span class="chip">余雷 <b id="chipMines">10</b></span>
+        <span class="chip">用时 <b id="chipTime">0:00</b></span>
+        <span class="chip">最佳 <b id="chipBest">—</b></span>
+      </div>
+    </div>
+    <aside id="side">
+      <div class="card">
+        <div class="statRow"><span>余雷</span><b id="minesEl" class="magenta">10</b></div>
+        <div class="statRow"><span>用时</span><b id="timeEl" class="cyan">0:00</b></div>
+        <div class="statRow"><span>最佳</span><b id="bestEl" class="amber">—</b></div>
+        <div class="statRow"><span>进度</span><b id="progEl">0%</b></div>
+        <div class="statRow"><span>难度</span><b id="diffEl" class="magenta">休闲</b></div>
+      </div>
+      <div class="card help">
+        <h3>操作</h3>
+        <p>点按翻开 · 右键 / 长按插旗</p>
+        <p>🚩 旗标模式下点按即插旗</p>
+        <p>点已翻开的数字 = 快速开（旗数匹配时）</p>
+        <p>方向键 / WASD 光标 · 回车翻开 · F 插旗 · C 快速开</p>
+        <p>P 暂停 · R 重开 · M 静音</p>
+        <p>首点必安全；翻开全部安全格即通关。</p>
+      </div>
+    </aside>
+  </main>
+</div>
+
+<div id="menuOv" class="ov">
+  <div class="panel menuPanel">
+    <h2>💣 扫雷</h2>
+    <p class="sub">霓虹版 · 选择难度开始</p>
+    <div id="diffCards">
+      <button class="diffCard sel" data-diff="casual"><b>休闲</b><span>9×9 · 10 雷</span><i>最佳 <em data-best="casual">—</em></i></button>
+      <button class="diffCard" data-diff="normal"><b>标准</b><span>16×16 · 40 雷</span><i>最佳 <em data-best="normal">—</em></i></button>
+      <button class="diffCard" data-diff="master"><b>大师</b><span>30×16 · 99 雷</span><i>最佳 <em data-best="master">—</em></i></button>
+    </div>
+    <button id="startBtn" class="bigBtn">开始游戏</button>
+    <button id="menuVerBtn" class="linkBtn">版本记录<span id="menuNewBadge" class="newBadge hidden">NEW</span></button>
+  </div>
+</div>
+
+<div id="overOv" class="ov hidden">
+  <div class="panel smallPanel">
+    <h2 id="overTitle">💥 触雷了</h2>
+    <p class="sub" id="overSub">踩中了地雷，再接再厉</p>
+    <div id="recordBadge" class="recordBadge hidden">★ 新纪录</div>
+    <div class="overStats">
+      <div><span>用时</span><b id="overTime">0:00</b></div>
+      <div><span>最佳</span><b id="overBest">—</b></div>
+      <div><span>进度</span><b id="overProg">0%</b></div>
+      <div><span>雷数</span><b id="overMines">10</b></div>
+    </div>
+    <button id="againBtn" class="bigBtn">再来一局</button>
+    <button id="overMenuBtn" class="linkBtn">返回菜单</button>
+  </div>
+</div>
+
+<div id="pauseOv" class="ov hidden">
+  <div class="panel smallPanel">
+    <h2>⏸ 已暂停</h2>
+    <p class="sub">棋盘已隐藏 · 计时停止</p>
+    <button id="resumeBtn" class="bigBtn">继续</button>
+    <button id="pauseRestartBtn" class="linkBtn">重开</button>
+    <button id="pauseMenuBtn" class="linkBtn">返回菜单</button>
+  </div>
+</div>
+
+<div id="verOv" class="ov hidden">
+  <div class="panel verPanel">
+    <h2>版本记录</h2>
+    <div id="verCards"></div>
+    <button id="verCloseBtn" class="bigBtn">关闭</button>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/sfx.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
